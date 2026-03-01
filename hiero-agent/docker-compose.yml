@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: hiero_agent_app
+    volumes:
+      - ./:/app
+      - ./_runtime:/app/_runtime
+    working_dir: /app
+    command: bash -lc "tail -f /dev/null"

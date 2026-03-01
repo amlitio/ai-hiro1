@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install packages
+        run: |
+          python -m pip install -U pip
+          pip install -e ./scrapy_auto_spider_generator
+          pip install -e ./markitdown_ingestion_worker
+          pip install -e ./hiero_training
+          pip install -e ./discovery_agent
+          pip install scrapy pytest
+
+      - name: Smoke tests
+        run: pytest -q
